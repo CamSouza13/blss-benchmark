@@ -58,7 +58,9 @@ def to_antimony(spec: dict[str, Any]) -> tuple[str, dict[tuple[str, str], str], 
             raise ValueError(f"unknown process type {kind!r}")
         lines.append(f"  J{i}: {eq}; {rate};")
         for name, value in proc["parameters"].items():
-            lines.append(f"  {name} = {value!r};")
+            decl = f"  {name} = {value!r};"
+            if decl not in lines:
+                lines.append(decl)
     for (comp, sp), sid in ids.items():
         lines.append(f"  {sid} = {spec['initial'][comp][sp]!r};")
     for acc in accumulators:

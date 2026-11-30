@@ -1,0 +1,118 @@
+{
+ "id": "s7_recirculating_biofilter",
+ "units": {
+  "amount": "mol",
+  "time": "arbitrary"
+ },
+ "title": "Recirculating tank and biofilter with ammonium loading",
+ "tests": "Coupled transport and reaction with a constant boundary input. The reference is a matrix exponential.",
+ "species": {
+  "NH4+": {
+   "N": 1,
+   "H": 4
+  },
+  "NO3-": {
+   "N": 1,
+   "O": 3
+  },
+  "O2": {
+   "O": 2
+  },
+  "H+": {
+   "H": 1
+  },
+  "H2O": {
+   "H": 2,
+   "O": 1
+  }
+ },
+ "initial": {
+  "tank": {
+   "NH4+": 2.0,
+   "NO3-": 0.0
+  },
+  "filter": {
+   "NH4+": 0.0,
+   "NO3-": 0.0,
+   "O2": 500.0,
+   "H+": 0.0,
+   "H2O": 0.0
+  }
+ },
+ "processes": [
+  {
+   "name": "feed",
+   "type": "import",
+   "species": "NH4+",
+   "to": "tank",
+   "rate": "P",
+   "parameters": {
+    "P": 0.5
+   }
+  },
+  {
+   "name": "nh4_to_filter",
+   "type": "transfer",
+   "species": "NH4+",
+   "from": "tank",
+   "to": "filter",
+   "rate": "q * tank.NH4+",
+   "parameters": {
+    "q": 1.5
+   }
+  },
+  {
+   "name": "nh4_to_tank",
+   "type": "transfer",
+   "species": "NH4+",
+   "from": "filter",
+   "to": "tank",
+   "rate": "q * filter.NH4+",
+   "parameters": {
+    "q": 1.5
+   }
+  },
+  {
+   "name": "nitrification",
+   "type": "reaction",
+   "compartment": "filter",
+   "stoichiometry": {
+    "NH4+": -1,
+    "O2": -2,
+    "NO3-": 1,
+    "H+": 2,
+    "H2O": 1
+   },
+   "rate": "k * filter.NH4+",
+   "parameters": {
+    "k": 0.8
+   }
+  },
+  {
+   "name": "no3_to_tank",
+   "type": "transfer",
+   "species": "NO3-",
+   "from": "filter",
+   "to": "tank",
+   "rate": "q * filter.NO3-",
+   "parameters": {
+    "q": 1.5
+   }
+  },
+  {
+   "name": "no3_to_filter",
+   "type": "transfer",
+   "species": "NO3-",
+   "from": "tank",
+   "to": "filter",
+   "rate": "q * tank.NO3-",
+   "parameters": {
+    "q": 1.5
+   }
+  }
+ ],
+ "output": {
+  "t_end": 30.0,
+  "n_points": 61
+ }
+}

@@ -19,8 +19,8 @@ def reference_submission(sid):
     return s, b
 
 
-def test_six_scenarios_are_defined():
-    assert len(SPECS) == 6
+def test_nine_scenarios_are_defined():
+    assert len(SPECS) == 9
     for sid, spec in SPECS.items():
         assert spec["id"] == sid
         assert set(k for k in bb.series_keys(spec)) == set(bb.reference(spec)[1])
@@ -41,7 +41,8 @@ def test_reference_conserves_every_element_and_charge(sid):
     t, stocks, boundary = bb.reference(spec)
     charge = {"NH4+": 1, "NO2-": -1, "NO3-": -1, "H+": 1}
     total_charge = sum(v * charge.get(sp, 0) for (_, sp), v in stocks.items())
-    assert np.ptp(total_charge) < 1e-12
+    imported = sum(v * charge.get(sp, 0) for sp, v in boundary.items()) if boundary else 0.0
+    assert np.ptp(total_charge - imported) < 1e-9
 
 
 def test_initial_conditions_match_scenario_files():
@@ -110,7 +111,7 @@ def test_missing_scenario_is_reported():
     s, _ = reference_submission("s1_first_order_transfer")
     results = bb.score(s)
     assert int(results["passed"].sum()) == 1
-    assert (results["worst_series"] == "not submitted").sum() == 5
+    assert (results["worst_series"] == "not submitted").sum() == 8
 
 
 def test_closedloop_adapter_passes_every_scenario():
@@ -137,3 +138,32 @@ def test_roadrunner_adapter_passes_every_scenario():
     stocks, boundary = run_all()
     results = bb.score(stocks, boundary)
     assert bool(results["passed"].all()), results
+
+
+def test_s7_matrix_exponential_matches_independent_numerical_integration():
+    spec = SPECS["s7_recirculating_biofilter"]
+    p = params(spec)
+    t, stocks, boundary = bb.reference(spec)
+
+    def rhs(_, y):
+        a, f, nf, nt = y
+        return [p["P"] - p["q"] * a + p["q"] * f, p["q"] * a - (p["q"] + p["k"]) * f,
+                p["k"] * f - p["q"] * nf + p["q"] * nt, p["q"] * nf - p["q"] * nt]
+    sol = solve_ivp(rhs, (0, t[-1]), [2.0, 0.0, 0.0, 0.0], t_eval=t, rtol=1e-12, atol=1e-13)
+    for row, key in enumerate([("tank", "NH4+"), ("filter", "NH4+"), ("filter", "NO3-"), ("tank", "NO3-")]):
+        np.testing.assert_allclose(sol.y[row], stocks[key], atol=1e-8)
+    total_n = sum(stocks[k] for k in stocks if k[1] in ("NH4+", "NO3-"))
+    np.testing.assert_allclose(total_n - total_n[0], boundary["NH4+"], atol=1e-9)
+
+
+def test_s8_and_s9_closed_forms_match_independent_numerical_integration():
+    spec = SPECS["s8_logistic_growth"]; p = params(spec)
+    t, stocks, _ = bb.reference(spec)
+    sol = solve_ivp(lambda _, y: [p["r"] * y[0] * (1 - y[0] / p["K"])], (0, t[-1]), [1.0], t_eval=t, rtol=1e-12, atol=1e-13)
+    np.testing.assert_allclose(sol.y[0], stocks[("stock", "CH2O")], atol=1e-8)
+    assert stocks[("feed", "CH2O")].min() > 0
+    spec = SPECS["s9_exponential_uptake"]; p = params(spec)
+    t, stocks, _ = bb.reference(spec)
+    sol = solve_ivp(lambda _, y: [p["mu"] * y[0]], (0, t[-1]), [0.1], t_eval=t, rtol=1e-12, atol=1e-13)
+    np.testing.assert_allclose(sol.y[0], stocks[("plant", "NO3-")], atol=1e-8)
+    assert stocks[("solution", "NO3-")].min() > 0

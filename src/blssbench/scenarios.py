@@ -33,5 +33,8 @@ def series_keys(spec: dict[str, Any]) -> list[tuple[str, str]]:
 def params(spec: dict[str, Any]) -> dict[str, float]:
     out: dict[str, float] = {}
     for proc in spec["processes"]:
-        out.update(proc["parameters"])
+        for name, value in proc["parameters"].items():
+            if name in out and out[name] != value:
+                raise ValueError(f"parameter {name!r} has two values in {spec['id']}")
+            out[name] = value
     return out

@@ -9,6 +9,7 @@ from __future__ import annotations
 from typing import Any, Callable
 
 import numpy as np
+from scipy.linalg import expm
 from scipy.special import lambertw
 
 from .scenarios import params, time_grid
@@ -81,9 +82,48 @@ def _s6(spec, t):
     return {("cabin", "CO2"): cabin, ("crop", "CO2"): spec["initial"]["crop"]["CO2"] + s0 - cabin}, {}
 
 
+def _s7(spec, t):
+    p = params(spec)
+    P, q, k = p["P"], p["q"], p["k"]
+    tank, filt = spec["initial"]["tank"], spec["initial"]["filter"]
+    # State: tank NH4+, filter NH4+, filter NO3-, tank NO3-, and a constant 1 that carries the forcing.
+    A = np.array([
+        [-q, q, 0.0, 0.0, P],
+        [q, -(q + k), 0.0, 0.0, 0.0],
+        [0.0, k, -q, q, 0.0],
+        [0.0, 0.0, q, -q, 0.0],
+        [0.0, 0.0, 0.0, 0.0, 0.0],
+    ])
+    y0 = np.array([tank["NH4+"], filt["NH4+"], filt["NO3-"], tank["NO3-"], 1.0])
+    y = np.array([expm(A * ti) @ y0 for ti in t])
+    made = (y[:, 2] + y[:, 3]) - (filt["NO3-"] + tank["NO3-"])  # extent of nitrification
+    return {
+        ("tank", "NH4+"): y[:, 0], ("tank", "NO3-"): y[:, 3],
+        ("filter", "NH4+"): y[:, 1], ("filter", "NO3-"): y[:, 2],
+        ("filter", "O2"): filt["O2"] - 2.0 * made, ("filter", "H+"): filt["H+"] + 2.0 * made,
+        ("filter", "H2O"): filt["H2O"] + made,
+    }, {"NH4+": P * t}
+
+
+def _s8(spec, t):
+    p = params(spec)
+    r, K = p["r"], p["K"]
+    w0, f0 = spec["initial"]["stock"]["CH2O"], spec["initial"]["feed"]["CH2O"]
+    w = K / (1.0 + (K / w0 - 1.0) * np.exp(-r * t))
+    return {("stock", "CH2O"): w, ("feed", "CH2O"): f0 - (w - w0)}, {}
+
+
+def _s9(spec, t):
+    mu = params(spec)["mu"]
+    b0, n0 = spec["initial"]["plant"]["NO3-"], spec["initial"]["solution"]["NO3-"]
+    b = b0 * np.exp(mu * t)
+    return {("plant", "NO3-"): b, ("solution", "NO3-"): n0 - (b - b0)}, {}
+
+
 _SOLUTIONS: dict[str, Callable[[dict[str, Any], np.ndarray], tuple[Stocks, Boundary]]] = {
     "s1_first_order_transfer": _s1, "s2_reversible_exchange": _s2, "s3_nitrification_chain": _s3,
     "s4_import_with_loss": _s4, "s5_buffer_drawdown": _s5, "s6_saturating_uptake": _s6,
+    "s7_recirculating_biofilter": _s7, "s8_logistic_growth": _s8, "s9_exponential_uptake": _s9,
 }
 
 

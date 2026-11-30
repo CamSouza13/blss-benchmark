@@ -18,23 +18,29 @@ from .scenarios import load_all
 __all__ = ["run_scenario", "run_all"]
 
 
-def _rate(proc: dict[str, Any]):
-    from closedloop.sim import constant, first_order, michaelis_menten
+def _rate(proc: dict[str, Any], keys: list[tuple[str, str]]):
+    """Compile a scenario rate expression into a closedloop rate law.
 
-    expr = proc["rate"].replace(" ", "")
-    params = proc["parameters"]
-    if "/(" in expr:
-        # vmax*comp.species/(km+comp.species)
-        head, tail = expr.split("/(")
-        vmax_name, key = head.split("*")
-        km_name = tail.split("+")[0]
-        compartment, species = key.split(".", 1)
-        return michaelis_menten(params[vmax_name], params[km_name], (compartment, species))
-    if "*" not in expr:
-        return constant(params[expr])
-    name, key = expr.split("*")
-    compartment, species = key.split(".", 1)
-    return first_order(params[name], (compartment, species))
+    Stock references such as ``tank.NH4+`` are replaced by variables, and the
+    expression is evaluated with only those variables and the process
+    parameters in scope. Scenario files are part of this repository.
+    """
+    expr = proc["rate"]
+    names: dict[str, tuple[str, str]] = {}
+    for n, (comp, sp) in enumerate(sorted(keys, key=lambda k: -len(k[0] + k[1]))):
+        token = f"{comp}.{sp}"
+        if token in expr:
+            var = f"_x{n}"
+            expr = expr.replace(token, var)
+            names[var] = (comp, sp)
+    code = compile(expr, "<rate>", "eval")
+    params = dict(proc["parameters"])
+
+    def rate(t, state):
+        scope = {var: state[key] for var, key in names.items()}
+        scope.update(params)
+        return eval(code, {"__builtins__": {}}, scope)
+    return rate
 
 
 def run_scenario(spec: dict[str, Any], rtol: float = 1e-10, atol: float = 1e-12) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -45,8 +51,9 @@ def run_scenario(spec: dict[str, Any], rtol: float = 1e-10, atol: float = 1e-12)
         for species, amount in stocks.items():
             system.set_stock(compartment, species, amount)
     signs: dict[str, tuple[str, float]] = {}
+    keys = [(c, sp) for c, stocks in spec["initial"].items() for sp in stocks]
     for proc in spec["processes"]:
-        rate = _rate(proc)
+        rate = _rate(proc, keys)
         kind = proc["type"]
         if kind == "transfer":
             system.add_transfer(proc["name"], proc["species"], proc["from"], proc["to"], rate)

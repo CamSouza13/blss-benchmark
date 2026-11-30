@@ -1,0 +1,42 @@
+{
+ "id": "s8_logistic_growth",
+ "units": {
+  "amount": "mol",
+  "time": "arbitrary"
+ },
+ "title": "Logistic growth drawing on a feed stock",
+ "tests": "Autocatalytic, self-limiting growth, as in a fish or crop growth curve.",
+ "species": {
+  "CH2O": {
+   "C": 1,
+   "H": 2,
+   "O": 1
+  }
+ },
+ "initial": {
+  "feed": {
+   "CH2O": 60.0
+  },
+  "stock": {
+   "CH2O": 1.0
+  }
+ },
+ "processes": [
+  {
+   "name": "growth",
+   "type": "transfer",
+   "species": "CH2O",
+   "from": "feed",
+   "to": "stock",
+   "rate": "r * stock.CH2O * (1 - stock.CH2O / K)",
+   "parameters": {
+    "r": 0.4,
+    "K": 50.0
+   }
+  }
+ ],
+ "output": {
+  "t_end": 30.0,
+  "n_points": 61
+ }
+}

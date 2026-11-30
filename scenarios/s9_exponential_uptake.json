@@ -1,0 +1,40 @@
+{
+ "id": "s9_exponential_uptake",
+ "units": {
+  "amount": "mol",
+  "time": "arbitrary"
+ },
+ "title": "Nutrient uptake proportional to accumulated plant nutrient",
+ "tests": "Exponential, biomass-driven uptake drawing down a solution.",
+ "species": {
+  "NO3-": {
+   "N": 1,
+   "O": 3
+  }
+ },
+ "initial": {
+  "solution": {
+   "NO3-": 10.0
+  },
+  "plant": {
+   "NO3-": 0.1
+  }
+ },
+ "processes": [
+  {
+   "name": "uptake",
+   "type": "transfer",
+   "species": "NO3-",
+   "from": "solution",
+   "to": "plant",
+   "rate": "mu * plant.NO3-",
+   "parameters": {
+    "mu": 0.2
+   }
+  }
+ ],
+ "output": {
+  "t_end": 20.0,
+  "n_points": 41
+ }
+}

@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "blssbench: reference scenarios for life support mass-balance models"
-abstract: "Six scenarios with closed-form solutions, a submission format, and a scorer for accuracy and element conservation."
+abstract: "Nine scenarios with exact solutions, a submission format, and a scorer for accuracy and element conservation."
 type: software
 version: 0.1.0
 date-released: 2026-11-29
