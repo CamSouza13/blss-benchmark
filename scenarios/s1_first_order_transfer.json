@@ -1,0 +1,40 @@
+{
+ "id": "s1_first_order_transfer",
+ "units": {
+  "amount": "mol",
+  "time": "arbitrary"
+ },
+ "title": "First-order transfer between two compartments",
+ "tests": "Integration accuracy for the simplest transport process.",
+ "species": {
+  "CO2": {
+   "C": 1,
+   "O": 2
+  }
+ },
+ "initial": {
+  "cabin": {
+   "CO2": 10.0
+  },
+  "crop": {
+   "CO2": 0.0
+  }
+ },
+ "processes": [
+  {
+   "name": "transfer",
+   "type": "transfer",
+   "species": "CO2",
+   "from": "cabin",
+   "to": "crop",
+   "rate": "k * cabin.CO2",
+   "parameters": {
+    "k": 0.3
+   }
+  }
+ ],
+ "output": {
+  "t_end": 20.0,
+  "n_points": 41
+ }
+}

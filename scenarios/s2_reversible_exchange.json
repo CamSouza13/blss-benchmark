@@ -1,0 +1,51 @@
+{
+ "id": "s2_reversible_exchange",
+ "units": {
+  "amount": "mol",
+  "time": "arbitrary"
+ },
+ "title": "Reversible exchange relaxing to equilibrium",
+ "tests": "Opposing fluxes and the approach to a steady state.",
+ "species": {
+  "CO2": {
+   "C": 1,
+   "O": 2
+  }
+ },
+ "initial": {
+  "cabin": {
+   "CO2": 8.0
+  },
+  "crop": {
+   "CO2": 2.0
+  }
+ },
+ "processes": [
+  {
+   "name": "forward",
+   "type": "transfer",
+   "species": "CO2",
+   "from": "cabin",
+   "to": "crop",
+   "rate": "kf * cabin.CO2",
+   "parameters": {
+    "kf": 0.4
+   }
+  },
+  {
+   "name": "reverse",
+   "type": "transfer",
+   "species": "CO2",
+   "from": "crop",
+   "to": "cabin",
+   "rate": "kr * crop.CO2",
+   "parameters": {
+    "kr": 0.1
+   }
+  }
+ ],
+ "output": {
+  "t_end": 20.0,
+  "n_points": 41
+ }
+}

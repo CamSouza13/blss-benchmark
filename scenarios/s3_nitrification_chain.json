@@ -1,0 +1,79 @@
+{
+ "id": "s3_nitrification_chain",
+ "units": {
+  "amount": "mol",
+  "time": "arbitrary"
+ },
+ "title": "Two-step nitrification with oxygen and proton accounting",
+ "tests": "Sequential reactions, an intermediate that rises and falls, and conservation of N, O, H, and charge.",
+ "species": {
+  "NH4+": {
+   "N": 1,
+   "H": 4
+  },
+  "NO2-": {
+   "N": 1,
+   "O": 2
+  },
+  "NO3-": {
+   "N": 1,
+   "O": 3
+  },
+  "O2": {
+   "O": 2
+  },
+  "H+": {
+   "H": 1
+  },
+  "H2O": {
+   "H": 2,
+   "O": 1
+  }
+ },
+ "initial": {
+  "reactor": {
+   "NH4+": 5.0,
+   "NO2-": 0.0,
+   "NO3-": 0.0,
+   "O2": 20.0,
+   "H+": 0.0,
+   "H2O": 0.0
+  }
+ },
+ "processes": [
+  {
+   "name": "nitritation",
+   "type": "reaction",
+   "compartment": "reactor",
+   "stoichiometry": {
+    "NH4+": -1,
+    "O2": -1.5,
+    "NO2-": 1,
+    "H+": 2,
+    "H2O": 1
+   },
+   "rate": "k1 * reactor.NH4+",
+   "parameters": {
+    "k1": 0.5
+   }
+  },
+  {
+   "name": "nitratation",
+   "type": "reaction",
+   "compartment": "reactor",
+   "stoichiometry": {
+    "NO2-": -1,
+    "O2": -0.5,
+    "NO3-": 1
+   },
+   "rate": "k2 * reactor.NO2-",
+   "parameters": {
+    "k2": 0.2
+   }
+  }
+ ],
+ "output": {
+  "t_end": 30.0,
+  "n_points": 61
+ }
+}

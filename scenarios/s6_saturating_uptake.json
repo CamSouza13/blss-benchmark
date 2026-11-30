@@ -1,0 +1,41 @@
+{
+ "id": "s6_saturating_uptake",
+ "units": {
+  "amount": "mol",
+  "time": "arbitrary"
+ },
+ "title": "Saturating (Michaelis-Menten) uptake",
+ "tests": "Nonlinear kinetics. The reference uses the Lambert W closed form.",
+ "species": {
+  "CO2": {
+   "C": 1,
+   "O": 2
+  }
+ },
+ "initial": {
+  "cabin": {
+   "CO2": 10.0
+  },
+  "crop": {
+   "CO2": 0.0
+  }
+ },
+ "processes": [
+  {
+   "name": "uptake",
+   "type": "transfer",
+   "species": "CO2",
+   "from": "cabin",
+   "to": "crop",
+   "rate": "vmax * cabin.CO2 / (km + cabin.CO2)",
+   "parameters": {
+    "vmax": 1.2,
+    "km": 2.0
+   }
+  }
+ ],
+ "output": {
+  "t_end": 20.0,
+  "n_points": 41
+ }
+}

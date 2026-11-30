@@ -1,0 +1,56 @@
+{
+ "id": "s5_buffer_drawdown",
+ "units": {
+  "amount": "mol",
+  "time": "arbitrary"
+ },
+ "title": "Zero-order consumption of a stored buffer",
+ "tests": "Stoichiometric bookkeeping at a constant rate. Stocks stay positive for the whole run, so no limiting term may be applied.",
+ "species": {
+  "CH2O": {
+   "C": 1,
+   "H": 2,
+   "O": 1
+  },
+  "O2": {
+   "O": 2
+  },
+  "CO2": {
+   "C": 1,
+   "O": 2
+  },
+  "H2O": {
+   "H": 2,
+   "O": 1
+  }
+ },
+ "initial": {
+  "cabin": {
+   "CH2O": 40.0,
+   "O2": 60.0,
+   "CO2": 0.0,
+   "H2O": 0.0
+  }
+ },
+ "processes": [
+  {
+   "name": "respiration",
+   "type": "reaction",
+   "compartment": "cabin",
+   "stoichiometry": {
+    "CH2O": -1,
+    "O2": -1,
+    "CO2": 1,
+    "H2O": 1
+   },
+   "rate": "r",
+   "parameters": {
+    "r": 1.5
+   }
+  }
+ ],
+ "output": {
+  "t_end": 20.0,
+  "n_points": 41
+ }
+}

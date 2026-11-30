@@ -1,0 +1,45 @@
+{
+ "id": "s4_import_with_loss",
+ "units": {
+  "amount": "mol",
+  "time": "arbitrary"
+ },
+ "title": "Constant import with first-order loss across the boundary",
+ "tests": "Boundary flux accounting in an open system.",
+ "species": {
+  "O2": {
+   "O": 2
+  }
+ },
+ "initial": {
+  "cabin": {
+   "O2": 0.0
+  }
+ },
+ "processes": [
+  {
+   "name": "supply",
+   "type": "import",
+   "species": "O2",
+   "to": "cabin",
+   "rate": "F",
+   "parameters": {
+    "F": 2.0
+   }
+  },
+  {
+   "name": "leak",
+   "type": "export",
+   "species": "O2",
+   "from": "cabin",
+   "rate": "k * cabin.O2",
+   "parameters": {
+    "k": 0.25
+   }
+  }
+ ],
+ "output": {
+  "t_end": 24.0,
+  "n_points": 49
+ }
+}

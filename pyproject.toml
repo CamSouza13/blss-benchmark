@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "blssbench"
+version = "0.1.0"
+description = "Reference scenarios and scoring for life support mass-balance models"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Cameron Souza" }]
+keywords = ["bioregenerative life support", "benchmark", "model intercomparison", "mass balance"]
+dependencies = ["numpy>=1.24", "pandas>=2.0", "scipy>=1.10"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+closedloop = ["closedloop @ git+https://github.com/CamSouza13/closedloop"]
+roadrunner = ["libroadrunner>=2.5", "antimony>=2.13"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/blssbench"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
