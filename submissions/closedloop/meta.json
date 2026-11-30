@@ -1,0 +1,9 @@
+{
+  "model": "closedloop",
+  "version": "0.1.0",
+  "submitter": "Cameron Souza",
+  "url": "https://github.com/CamSouza13/closedloop",
+  "notes": "Scenario files translated by blssbench.closedloop_adapter. LSODA integration.",
+  "stocks": "../../results/closedloop_stocks.csv",
+  "boundary": "../../results/closedloop_boundary.csv"
+}

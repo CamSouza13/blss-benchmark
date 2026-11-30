@@ -1,0 +1,9 @@
+{
+  "model": "libRoadRunner",
+  "version": "2.11.0",
+  "submitter": "Cameron Souza",
+  "url": "https://github.com/sys-bio/roadrunner",
+  "notes": "Scenario files translated to Antimony by blssbench.roadrunner_adapter.",
+  "stocks": "../../results/roadrunner_stocks.csv",
+  "boundary": "../../results/roadrunner_boundary.csv"
+}

@@ -78,6 +78,10 @@ Reproduce with `python -m blssbench.closedloop_adapter results/closedloop` and `
 
 libRoadRunner is an SBML simulation engine developed independently of this benchmark. Its adapter translates each scenario to an Antimony model. Agreement between it, `closedloop`, and the closed forms shows that the scenario files are unambiguous enough for a second implementation to reproduce.
 
+## Leaderboard
+
+`python -m blssbench.leaderboard` scores every directory in `submissions/` and writes `docs/index.html` and `docs/leaderboard.json`. `SUBMITTING.md` describes how to add a model. The page ranks by scenarios passed, then by worst accuracy. Both current entries were produced by the author with adapters in this repository. No outside group has submitted.
+
 ## Verification of the references
 
 - Every reference solution conserves each element and charge to within 1e-12 mol.

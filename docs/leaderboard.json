@@ -1,0 +1,145 @@
+{
+  "built": "2026-11-30",
+  "entries": [
+    {
+      "id": "roadrunner",
+      "model": "libRoadRunner",
+      "version": "2.11.0",
+      "submitter": "Cameron Souza",
+      "url": "https://github.com/sys-bio/roadrunner",
+      "notes": "Scenario files translated to Antimony by blssbench.roadrunner_adapter.",
+      "passed": 9,
+      "submitted": 9,
+      "total": 9,
+      "worst_accuracy": 4.846038234140262e-10,
+      "worst_conservation": 9.126451012903519e-15,
+      "scenarios": [
+        {
+          "scenario": "s1_first_order_transfer",
+          "accuracy": 2.8071573227533964e-11,
+          "conservation": 3.1974423109204407e-15,
+          "passed": true
+        },
+        {
+          "scenario": "s2_reversible_exchange",
+          "accuracy": 2.98631336191531e-11,
+          "conservation": 1.9539925233402757e-15,
+          "passed": true
+        },
+        {
+          "scenario": "s3_nitrification_chain",
+          "accuracy": 2.194919269500841e-11,
+          "conservation": 7.105427357600951e-15,
+          "passed": true
+        },
+        {
+          "scenario": "s4_import_with_loss",
+          "accuracy": 6.098222141736662e-11,
+          "conservation": 9.126451012903519e-15,
+          "passed": true
+        },
+        {
+          "scenario": "s5_buffer_drawdown",
+          "accuracy": 2.8763552023140164e-16,
+          "conservation": 5.329070518200748e-16,
+          "passed": true
+        },
+        {
+          "scenario": "s6_saturating_uptake",
+          "accuracy": 6.759535391402482e-11,
+          "conservation": 2.131628207280296e-15,
+          "passed": true
+        },
+        {
+          "scenario": "s7_recirculating_biofilter",
+          "accuracy": 4.795015155758347e-11,
+          "conservation": 2.089831575765005e-15,
+          "passed": true
+        },
+        {
+          "scenario": "s8_logistic_growth",
+          "accuracy": 1.6671670051888818e-10,
+          "conservation": 9.318593255870157e-16,
+          "passed": true
+        },
+        {
+          "scenario": "s9_exponential_uptake",
+          "accuracy": 4.846038234140262e-10,
+          "conservation": 1.641517871392968e-15,
+          "passed": true
+        }
+      ],
+      "rank": 1
+    },
+    {
+      "id": "closedloop",
+      "model": "closedloop",
+      "version": "0.1.0",
+      "submitter": "Cameron Souza",
+      "url": "https://github.com/CamSouza13/closedloop",
+      "notes": "Scenario files translated by blssbench.closedloop_adapter. LSODA integration.",
+      "passed": 9,
+      "submitted": 9,
+      "total": 9,
+      "worst_accuracy": 2.1422401343574557e-09,
+      "worst_conservation": 8.359326303060004e-16,
+      "scenarios": [
+        {
+          "scenario": "s1_first_order_transfer",
+          "accuracy": 3.281199918820426e-11,
+          "conservation": 1.77635683940025e-16,
+          "passed": true
+        },
+        {
+          "scenario": "s2_reversible_exchange",
+          "accuracy": 3.010759664101745e-11,
+          "conservation": 1.7763568394002506e-16,
+          "passed": true
+        },
+        {
+          "scenario": "s3_nitrification_chain",
+          "accuracy": 7.221319962657853e-11,
+          "conservation": 1.77635683940025e-16,
+          "passed": true
+        },
+        {
+          "scenario": "s4_import_with_loss",
+          "accuracy": 3.8808555863816195e-11,
+          "conservation": 0.0,
+          "passed": true
+        },
+        {
+          "scenario": "s5_buffer_drawdown",
+          "accuracy": 4.161304950985373e-17,
+          "conservation": 0.0,
+          "passed": true
+        },
+        {
+          "scenario": "s6_saturating_uptake",
+          "accuracy": 1.3891380792768646e-10,
+          "conservation": 1.77635683940025e-16,
+          "passed": true
+        },
+        {
+          "scenario": "s7_recirculating_biofilter",
+          "accuracy": 2.1422401343574557e-09,
+          "conservation": 8.359326303060004e-16,
+          "passed": true
+        },
+        {
+          "scenario": "s8_logistic_growth",
+          "accuracy": 6.202493424533553e-11,
+          "conservation": 1.1648241569837706e-16,
+          "passed": true
+        },
+        {
+          "scenario": "s9_exponential_uptake",
+          "accuracy": 1.175448007588371e-10,
+          "conservation": 3.517538295842079e-16,
+          "passed": true
+        }
+      ],
+      "rank": 2
+    }
+  ]
+}
